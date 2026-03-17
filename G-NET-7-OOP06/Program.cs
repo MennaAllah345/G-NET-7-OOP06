@@ -122,6 +122,46 @@ namespace G_NET_7_OOP06
             #endregion
             #endregion
 
+            #region Part 02 : Practical (Extending the Movie Ticket Booking System)
+
+            Cinema cinema = new Cinema();
+            cinema.Open();
+
+            // Ticket t = new Ticket("Test", 100);
+            // ERROR: Cannot create instance of abstract type
+
+            Ticket t1 = new StandardTicket("Inception", 80, "A5");
+            Ticket t2 = new VIPTicket("Avengers", 200, true, 50);
+            Ticket t3 = new IMAXTicket("Dune", 130, true);
+
+            t1.Book();
+            t2.Book();
+            t3.Book();
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAll();
+
+            Console.WriteLine("\n --- Polymorphism: Final Price per Ticket ---");
+            Ticket[] arr = { t1, t2, t3 };
+
+            foreach (var t in arr)
+            {
+                Console.WriteLine($"{t.GetType().Name} => Final Price: {t.CalculateFinalPrice():F2}");
+            }
+
+            Console.WriteLine("\n --- Extension Method: Receipt ---");
+            Console.WriteLine(t2.ToReceipt());
+
+            Console.WriteLine("\n --- Extension Method: Total Revenue ---");
+            Console.WriteLine($"Total Revenue: {arr.TotalRevenue():F2}");
+
+            cinema.Close();
+
+            #endregion
+
         }
     }
 }
